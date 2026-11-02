@@ -14,10 +14,17 @@
 
 | 项 | 状态 |
 |---|---|
-| npm 包 | ✅ `dsh-plugin-artemis@0.1.0` 已发布（latest） |
-| 本地 git 仓库 | ✅ 已 `git init` + 首次提交（`main` 分支） |
-| GitHub 远端 | ❌ 还没有 |
-| GitHub topic | ❌ 还没加 |
+| npm 包 | ✅ `dsh-plugin-artemis@0.1.3` 已发布（latest），`repository` 字段已指向 GitHub |
+| 本地 git 仓库 | ✅ `main` 分支，已推送 |
+| GitHub 远端 | ✅ https://github.com/coolluo/dsh-plugin-artemis |
+| dshfind 收录 | ✅ 已收录：https://dshfind.com/zh/plugins/coolluo/dsh-plugin-artemis |
+| GitHub topic | ⚠️ 已有 `android`/`artemis`/`mcp`/`mobile-automation`/`dsh-plugin-desktop`，但**缺精确的 `dsh-plugin`** |
+| 仓库简介 | ⚠️ 仍是占位值 `dsh-plugin-artemis`，dshfind 卡片会直接显示它 |
+| dshfind 探测（`is_plugin` / `install.cmd` / `npm_published`） | ⏳ 仍为 null / false，等下一次每日探测；补了 `repository` 字段后应能完成 npm ↔ GitHub 回链 |
+
+> 2026-11-02 查到的 dshfind 记录：
+> `{"is_plugin": null, "install": {"cmd": null, "kind": null, "npm_published": false}, "score": null, "stars": 0}`
+> 说明目录已收录，但"这是个 DSH 插件、且能 npm 安装"的自动探针还没跑出结论。
 
 仓库里已排除 `node_modules/`、`*.tgz`、`*.log`、`.env`、`traces/`（见 `.gitignore`），不会误传依赖或密钥。
 
