@@ -1,5 +1,9 @@
 # dsh-plugin-artemis
 
+[![npm](https://img.shields.io/npm/v/dsh-plugin-artemis)](https://www.npmjs.com/package/dsh-plugin-artemis)
+[![GitHub](https://img.shields.io/badge/GitHub-coolluo%2Fdsh--plugin--artemis-181717)](https://github.com/coolluo/dsh-plugin-artemis)
+[![dshfind](https://img.shields.io/badge/dshfind-marketplace-4a5bed)](https://dshfind.com/zh/plugins/coolluo/dsh-plugin-artemis)
+
 Give [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) a **dedicated Android automation agent**: hand it one natural-language task, and [Google ARTEMIS](https://github.com/google/artemis) — the open-source mobile agent that reports 99%+ on Google Research's AndroidWorld — drives the phone, plans, verifies, and hands back the result, the screenshots and a step-by-step trace.
 
 > 把 Google ARTEMIS 接进 DSH。你说一句话，ARTEMIS 在真机/模拟器上自己分步执行，DSH 拿回结果、截图和执行轨迹。
