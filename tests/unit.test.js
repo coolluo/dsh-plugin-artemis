@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -168,4 +168,13 @@ test("McpError carries a machine code", () => {
 	const error = new McpError("nope", { code: "TIMEOUT" });
 	assert.equal(error.code, "TIMEOUT");
 	assert.equal(error.message, "nope");
+});
+
+test("package manifest declares DSH compatibility through engines.dsh", () => {
+	const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+	assert.equal(typeof manifest.engines?.dsh, "string");
+	assert.ok(manifest.engines.dsh.length > 0);
+	// A DSH-tools peer range that lags behind engines.dsh is what made 0.1.3
+	// unloadable on DSH 0.3.0-rc.3, so keep the two declarations in step.
+	assert.equal(manifest.peerDependencies["@deepseek-ai/dsh-tools"], manifest.engines.dsh);
 });

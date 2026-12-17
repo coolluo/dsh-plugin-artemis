@@ -32,10 +32,13 @@ DSH: 电量 53%，共 6 步，用时 41s（trace 可回放）
 | adb + 一台安卓设备 | 真机开 USB 调试，或已启动的模拟器（`adb devices -l` 能看到 `device` 状态） |
 | 一个模型 key | ARTEMIS 自己调用模型：`GEMINI_API_KEY` 或 **DeepSeek 的 `OPENAI_API_KEY`**（见[下一节](#不用-gemini-key改用-deepseek-flash)），写进 ARTEMIS 的 `.env` |
 | Node 20+ | DSH 本身的要求 |
+| DSH | `^0.3.0-rc.3`（0.1.4 起，见 `package.json` 的 `engines.dsh`） |
 
 ## 安装
 
-已发布到 npm：**[dsh-plugin-artemis@0.1.0](https://www.npmjs.com/package/dsh-plugin-artemis)**
+已发布到 npm：**[dsh-plugin-artemis](https://www.npmjs.com/package/dsh-plugin-artemis)**
+
+> **DSH 兼容性**：0.1.4 起要求 DSH `^0.3.0-rc.3`（`package.json` 的 `engines.dsh`）。仍在 DSH 0.2.x 上的环境请继续使用 `dsh-plugin-artemis@0.1.3`。
 
 ```bash
 dsh plugin --profile desktop add dsh-plugin-artemis
@@ -172,7 +175,9 @@ OPENAI_BASE_URL=https://api.deepseek.com
 
 ## 已验证
 
-在 Windows 11 + Android 模拟器（`emulator-5556`，Android 13）+ DSH `0.2.1-rc.2` 上实测：
+2026-12-17 在 DSH `0.3.0-rc.3` 上复验 0.1.4：从本地源码目录安装并热加载成功，5 个 `artemis_*` 工具与内置 `artemis` skill 正常注册；`artemis_doctor` 完成本地检查与 ARTEMIS MCP 握手（`DEGRADED` 仅因可选的 scrcpy 未安装）。
+
+以下为 0.1.0 时期的历史实测记录（Windows 11 + Android 模拟器 `emulator-5556`，Android 13 + DSH `0.2.1-rc.2`）：
 
 | 项 | 结果 |
 |---|---|

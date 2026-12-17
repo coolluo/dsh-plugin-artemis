@@ -35,3 +35,4 @@ Windows 自带 PowerShell（`powershell.exe` 5.1）即可运行；装了 PowerSh
 |---|---|---|
 | 0.1.0 | 2026-10-30 | 首个版本：5 个工具、MCP stdio 客户端、DeepSeek 配置实测通过 |
 | 0.1.1 | 2026-10-30 | 精简 npm 页面 README；维护类文档移入 `docs/` |
+| 0.1.4 | 2026-12-17 | 兼容 DSH 0.3.0-rc.3：声明 `engines.dsh`，同步 `@deepseek-ai/dsh-tools` / `@deepseek-ai/cordis` peer 范围；补充兼容性说明与回归测试 |
